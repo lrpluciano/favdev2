@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desenvolvimento Responsivo - Aprendizagem Autônoma</title>
+    <style>
+        /* ========== VARIÁVEIS DE CORES - DESIGN DARK ========== */
+        :root {
+            --bg-primary: #1a1a2e;
+            --bg-secondary: #16213e;
+            --bg-tertiary: #0f3460;
+            --text-primary: #e6e6e6;
+            --text-secondary: #b0b0b0;
+            --accent-blue: #4d96ff;
+            --accent-purple: #6a4c93;
+            --accent-green: #4ade80;
+            --accent-orange: #ff9e6d;
+            --accent-red: #ff6b6b;
+            --accent-yellow: #facc15;
+            --card-bg: #252a34;
+            --border-radius: 12px;
+            --box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+
+        /* ========== RESET E CONFIGURAÇÕES BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(120deg, var(--bg-tertiary), var(--accent-blue));
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #fff, var(--accent-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-content p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* ========== CONTAINER PRINCIPAL ========== */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* ========== MENU DE NAVEGAÇÃO - CORRIGIDO ========== */
+        .nav-tabs {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            background: var(--card-bg);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: none;
+            padding: 0.9rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .tab-btn:hover::before {
+            left: 100%;
+        }
+
+        .tab-btn:hover {
+            background: linear-gradient(135deg, var(--accent-blue), #3a84ff);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(77, 150, 255, 0.4);
+        }
+
+        .tab-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(77, 150, 255, 0.6);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent-purple), #5a3ca3);
+            box-shadow: 0 4px 15px rgba(106, 76, 147, 0.5);
+            color: white;
+            font-weight: 700;
+        }
+
+        /* ========== SEÇÕES DE CONTEÚDO ========== */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========== CARD DE CONTEÚDO ========== */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--box-shadow);
+            border-left: 4px solid var(--accent-blue);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent-blue), var(--accent-purple));
+            transition: var(--transition);
+        }
+
+        .card:hover::before {
+            width: 8px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card h2 {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .card h3 {
+            color: var(--accent-purple);
+            margin: 1rem 0 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            margin-bottom: 1rem;
+            color: var(--text-secondary);
+        }
+
+        /* ========== CÓDIGO ========== */
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 4px solid var(--accent-green);
+            position: relative;
+        }
+
+        .code-block::before {
+            content: 'CSS';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--accent-purple);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.8rem;
+            border-radius: 0 0 0 8px;
+        }
+
+        .code-comment {
+            color: #6a9955;
+        }
+
+        .code-selector {
+            color: #569cd6;
+        }
+
+        .code-property {
+            color: #9cdcfe;
+        }
+
+        .code-value {
+            color: #ce9178;
+        }
+
+        /* ========== FLASHCARDS - CORRIGIDO ========== */
+        .flashcard-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .flashcard {
+            perspective: 1000px;
+            height: 200px;
+            cursor: pointer;
+        }
+
+        .flashcard-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+        }
+
+        .flashcard.flipped .flashcard-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flashcard-front, .flashcard-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+        }
+
+        .flashcard-front {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .flashcard-back {
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            transform: rotateY(180deg);
+            border: 2px solid var(--accent-purple);
+        }
+
+        /* ========== QUIZ - BOTÕES CORRIGIDOS ========== */
+        .quiz-container {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+            box-shadow: var(--box-shadow);
+        }
+
+        .question {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--bg-secondary);
+        }
+
+        .question:last-child {
+            border-bottom: none;
+            margin-bottom: 1rem;
+        }
+
+        .question-title {
+            font-size: 1.2rem;
+            margin-bottom: 1.2rem;
+            color: var(--accent-orange);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            border: 2px solid transparent;
+            position: relative;
+            padding-left: 3.5rem;
+        }
+
+        .option:hover {
+            background: linear-gradient(135deg, rgba(77, 150, 255, 0.1), rgba(106, 76, 147, 0.1));
+            border-color: var(--accent-blue);
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            position: absolute;
+            left: 1.2rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            border: 2px solid var(--accent-blue);
+            border-radius: 50%;
+            background: var(--bg-primary);
+            transition: var(--transition);
+        }
+
+        .option input[type="radio"]:checked {
+            background: var(--accent-blue);
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(77, 150, 255, 0.3);
+        }
+
+        .option input[type="radio"]:checked::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .option input[type="radio"]:hover {
+            border-color: var(--accent-purple);
+            background: rgba(77, 150, 255, 0.1);
+        }
+
+        .option-label {
+            flex: 1;
+            line-height: 1.5;
+        }
+
+        /* BOTÃO DE SUBMISSÃO - CORRIGIDO */
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-green), #2ecc71);
+            color: white;
+            border: none;
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1.5rem;
+            width: 100%;
+            max-width: 300px;
+            display: block;
+            margin: 2rem auto;
+            box-shadow: 0 6px 20px rgba(74, 222, 128, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(74, 222, 128, 0.6);
+            background: linear-gradient(135deg, #2ecc71, var(--accent-green));
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 4px 15px rgba(74, 222, 128, 0.5);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-container {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-success {
+            background: rgba(74, 222, 128, 0.15);
+            border: 2px solid var(--accent-green);
+            color: var(--accent-green);
+        }
+
+        .result-error {
+            background: rgba(255, 107, 107, 0.15);
+            border: 2px solid var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        /* ========== RESUMO ========== */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .summary-item {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border-top: 4px solid var(--accent-purple);
+            transition: var(--transition);
+        }
+
+        .summary-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .summary-item h3 {
+            color: var(--accent-purple);
+            margin-bottom: 0.8rem;
+        }
+
+        /* ========== PROGRESS BAR ========== */
+        .progress-container {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .progress-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            height: 10px;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+            box-shadow: 0 2px 8px rgba(77, 150, 255, 0.4);
+        }
+
+        /* ========== BOTÃO VOLTAR AO TOPO ========== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--accent-purple), #5a3ca3);
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(106, 76, 147, 0.4);
+            transition: var(--transition);
+            z-index: 100;
+            display: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .back-to-top.show {
+            display: flex;
+            animation: pulse 2s infinite;
+        }
+
+        .back-to-top:hover {
+            background: linear-gradient(135deg, var(--accent-blue), #3a84ff);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(77, 150, 255, 0.5);
+        }
+
+        .back-to-top:active {
+            transform: translateY(-2px) scale(1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(106, 76, 147, 0.7); }
+            70% { box-shadow: 0 0 0 12px rgba(106, 76, 147, 0); }
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--bg-tertiary);
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid var(--accent-blue);
+        }
+
+        /* ========== MEDIA QUERIES PARA RESPONSIVIDADE ========== */
+        @media (max-width: 768px) {
+            .header-content h1 {
+                font-size: 2rem;
+            }
+
+            .nav-tabs {
+                flex-direction: row;
+                padding: 0.8rem;
+            }
+
+            .tab-btn {
+                padding: 0.8rem 1rem;
+                font-size: 0.85rem;
+                flex: 1;
+                min-width: 100px;
+            }
+
+            .container {
+                padding: 0 0.5rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .flashcard {
+                height: 180px;
+            }
+
+            .question-title {
+                font-size: 1.1rem;
+            }
+
+            .submit-btn {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .header-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .header-content p {
+                font-size: 0.9rem;
+            }
+
+            .back-to-top {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 50px;
+                height: 50px;
+                font-size: 1.3rem;
+            }
+
+            .nav-tabs {
+                flex-wrap: nowrap;
+            }
+
+            .flashcard {
+                height: 160px;
+            }
+
+            .code-block {
+                font-size: 0.9rem;
+                padding: 1rem;
+            }
+        }
+
+        /* ========== ANIMAÇÕES ADICIONAIS ========== */
+        @keyframes highlight {
+            0%, 100% { background: rgba(74, 222, 128, 0.2); }
+            50% { background: rgba(74, 222, 128, 0.4); }
+        }
+
+        .highlight {
+            animation: highlight 2s ease-in-out;
+            background: rgba(74, 222, 128, 0.2);
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        /* Estilo para scroll suave */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="header-content">
+            <h1>🎓 Desenvolvimento Responsivo</h1>
+            <p>Aprenda CSS e Design Responsivo para criar sites modernos e adaptáveis</p>
+        </div>
+    </header>
+
+    <!-- ========== PROGRESS BAR ========== -->
+    <div class="container">
+        <div class="progress-container">
+            <div class="progress-label">
+                <span>Progresso do Estudo</span>
+                <span id="progressText">0%</span>
+            </div>
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <!-- ========== MENU DE NAVEGAÇÃO ========== -->
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="intro">🏠 Introdução</button>
+            <button class="tab-btn" data-tab="css-basico">🎨 CSS Básico</button>
+            <button class="tab-btn" data-tab="css3">✨ CSS3</button>
+            <button class="tab-btn" data-tab="pseudo-classes">🔄 Pseudo-Classes</button>
+            <button class="tab-btn" data-tab="responsivo">📱 Responsivo</button>
+            <button class="tab-btn" data-tab="mobile-first">📱 Mobile-First</button>
+            <button class="tab-btn" data-tab="seletores">🎯 Seletores</button>
+            <button class="tab-btn" data-tab="wireframes">✏️ Wireframes</button>
+            <button class="tab-btn" data-tab="media-queries">🔍 Media Queries</button>
+            <button class="tab-btn" data-tab="quiz">📝 Quiz</button>
+        </div>
+    </div>
+
+    <!-- ========== SEÇÃO: INTRODUÇÃO ========== -->
+    <div class="container">
+        <div class="content-section active" id="intro">
+            <div class="card">
+                <h2>🎯 Objetivo do Curso</h2>
+                <p>Neste módulo, você aprenderá os fundamentos do <span class="highlight">CSS (Cascading Style Sheets)</span> e do <span class="highlight">Design Responsivo</span>, habilidades essenciais para criar páginas web modernas, atraentes e adaptáveis a diferentes dispositivos.</p>
+                
+                <h3>O que você vai aprender:</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;">✓ Fundamentos do CSS e sua importância</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Novidades do CSS3 (animações e transições)</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Pseudo-classes e estados dinâmicos</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Design Responsivo e Mobile-First</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Seletores CSS (Classes vs IDs)</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Wireframes e planejamento de layout</li>
+                    <li style="margin-bottom: 0.5rem;">✓ Media Queries para adaptação de telas</li>
+                    <li>Diferença entre Design Responsivo e Adaptável</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>📝 Atividade Tutor</h2>
+                <p>Este material foi desenvolvido para auxiliar você a responder a <span class="highlight">Atividade Tutor</span> da disciplina de Desenvolvimento Responsivo. Ao final do estudo, você encontrará um quiz com as mesmas questões da atividade para testar seus conhecimentos.</p>
+                <p style="margin-top: 1rem; font-weight: bold; color: var(--accent-orange);">
+                    💡 Dica: Estude cada seção com atenção e utilize os flashcards para fixar os conceitos!
+                </p>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: CSS BÁSICO ========== -->
+        <div class="content-section" id="css-basico">
+            <div class="card">
+                <h2>🎨 O que é CSS?</h2>
+                <p>O <span class="highlight">CSS (Cascading Style Sheets)</span> é uma linguagem de estilo utilizada para descrever a apresentação visual de documentos HTML. Ele permite controlar cores, fontes, espaçamentos, layouts e muito mais.</p>
+                
+                <h3>Principais Objetivos do CSS:</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;">• <strong>Separar conteúdo da apresentação:</strong> O HTML define a estrutura, o CSS define a aparência</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Controlar layout e design:</strong> Posicionamento, tamanhos, espaçamentos</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Aplicar estilos consistentes:</strong> Reutilização de regras em todo o site</li>
+                    <li>• <strong>Facilitar manutenção:</strong> Alterações em um único arquivo afetam todo o site</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>💻 Exemplo de CSS</h2>
+                <p>CSS é escrito em regras que associam <strong>seletores</strong> a <strong>declarações</strong>:</p>
+                
+                <div class="code-block">
+                    <span class="code-comment">/* Seletor */</span> <span class="code-selector">h1</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">color</span>: <span class="code-value">blue</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">font-size</span>: <span class="code-value">24px</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">margin</span>: <span class="code-value">20px</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Aplicando a múltiplos elementos */</span><br>
+                    <span class="code-selector">p, div, span</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">color</span>: <span class="code-value">#333</span>;<br>
+                    }
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Qual o principal objetivo do CSS?</div>
+                        <div class="flashcard-back">Controlar a aparência e o layout do documento HTML, separando a estrutura da apresentação visual.</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">CSS significa?</div>
+                        <div class="flashcard-back">Cascading Style Sheets (Folhas de Estilo em Cascata)</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Vantagem de usar CSS externo?</div>
+                        <div class="flashcard-back">Facilita a manutenção, pois alterações em um arquivo afetam todo o site.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: CSS3 ========== -->
+        <div class="content-section" id="css3">
+            <div class="card">
+                <h2>✨ CSS3 - Novas Funcionalidades</h2>
+                <p>O <span class="highlight">CSS3</span> é a versão mais recente do CSS e trouxe inovações importantes para o design web moderno, ampliando significativamente as possibilidades de estilização e interatividade.</p>
+                
+                <h3>Principais Características do CSS3:</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;">• <strong>Animações:</strong> Criar movimentos suaves sem JavaScript</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Transições:</strong> Efeitos de mudança entre estados</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Novos seletores:</strong> Mais precisão na seleção de elementos</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Gradients:</strong> Degradês sem imagens</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Box Shadow:</strong> Sombras em elementos</li>
+                    <li>• <strong>Border Radius:</strong> Bordas arredondadas</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🎬 Animações e Transições</h2>
+                <p>O CSS3 introduziu propriedades que permitem criar <span class="highlight">animações</span> e <span class="highlight">transições</span> sem a necessidade de scripts adicionais, tornando as páginas mais dinâmicas e interativas.</p>
+                
+                <div class="code-block">
+                    <span class="code-comment">/* Transição simples */</span><br>
+                    <span class="code-selector">.botao</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">background</span>: <span class="code-value">blue</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">transition</span>: <span class="code-value">background 0.3s ease</span>;<br>
+                    }<br>
+                    <span class="code-selector">.botao:hover</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">background</span>: <span class="code-value">red</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Animação com keyframes */</span><br>
+                    <span class="code-property">@keyframes</span> fadeIn {<br>
+                    &nbsp;&nbsp;<span class="code-property">from</span> { <span class="code-property">opacity</span>: <span class="code-value">0</span>; }<br>
+                    &nbsp;&nbsp;<span class="code-property">to</span> { <span class="code-property">opacity</span>: <span class="code-value">1</span>; }<br>
+                    }<br>
+                    <span class="code-selector">.elemento</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">animation</span>: <span class="code-value">fadeIn 1s</span>;<br>
+                    }
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">O que o CSS3 trouxe de novo?</div>
+                        <div class="flashcard-back">Suporte a propriedades de animação e transição, permitindo maior dinamismo sem scripts adicionais.</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Para que serve transition?</div>
+                        <div class="flashcard-back">Cria efeitos de transição suaves entre diferentes estados de um elemento (ex: hover).</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: PSEUDO-CLASSES ========== -->
+        <div class="content-section" id="pseudo-classes">
+            <div class="card">
+                <h2>🔄 Pseudo-Classes no CSS</h2>
+                <p><span class="highlight">Pseudo-classes</span> permitem aplicar estilos a elementos com base em <strong>estados</strong> ou <strong>contextos específicos</strong>, sem a necessidade de alterar o HTML.</p>
+                
+                <h3>Principais Pseudo-Classes:</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;">• <strong>:hover</strong> - Quando o cursor está sobre o elemento</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>:focus</strong> - Quando o elemento está focado (ex: campo de formulário)</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>:active</strong> - Quando o elemento está sendo clicado</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>:first-child</strong> - Primeiro elemento filho</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>:last-child</strong> - Último elemento filho</li>
+                    <li>• <strong>:nth-child(n)</strong> - Enésimo elemento filho</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>📝 Exemplos de Pseudo-Classes</h2>
+                
+                <div class="code-block">
+                    <span class="code-comment">/* Estilo ao passar o mouse */</span><br>
+                    <span class="code-selector">a:hover</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">color</span>: <span class="code-value">red</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">text-decoration</span>: <span class="code-value">underline</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Primeiro parágrafo em negrito */</span><br>
+                    <span class="code-selector">p:first-child</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">font-weight</span>: <span class="code-value">bold</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Estilo ao focar em input */</span><br>
+                    <span class="code-selector">input:focus</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">border-color</span>: <span class="code-value">blue</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">box-shadow</span>: <span class="code-value">0 0 5px blue</span>;<br>
+                    }
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">O que são pseudo-classes?</div>
+                        <div class="flashcard-back">Estados dinâmicos ou contextos especiais de elementos que permitem aplicar estilos sem alterar o DOM.</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Exemplo de pseudo-classe</div>
+                        <div class="flashcard-back">:hover aplica estilos quando o cursor está sobre o elemento.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: DESIGN RESPONSIVO ========== -->
+        <div class="content-section" id="responsivo">
+            <div class="card">
+                <h2>📱 Design Responsivo</h2>
+                <p>O <span class="highlight">design responsivo</span> visa criar sites que se ajustem automaticamente a diferentes tamanhos de tela e dispositivos, garantindo uma experiência consistente para os usuários em desktops, tablets e smartphones.</p>
+                
+                <h3>Características Principais:</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;">• <strong>Layouts fluídos:</strong> Usam porcentagens em vez de pixels fixos</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Imagens responsivas:</strong> Se ajustam ao tamanho do contêiner</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Media Queries:</strong> Aplicam estilos diferentes conforme o dispositivo</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Flexbox e Grid:</strong> Sistemas de layout modernos</li>
+                    <li>• <strong>Tipografia escalável:</strong> Fontes que se adaptam ao tamanho da tela</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🔧 Técnicas de Implementação</h2>
+                
+                <div class="code-block">
+                    <span class="code-comment">/* Layout fluído */</span><br>
+                    <span class="code-selector">.container</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">width</span>: <span class="code-value">90%</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">max-width</span>: <span class="code-value">1200px</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">margin</span>: <span class="code-value">0 auto</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Imagem responsiva */</span><br>
+                    <span class="code-selector">img</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">max-width</span>: <span class="code-value">100%</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">height</span>: <span class="code-value">auto</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Viewport meta tag (HTML) */</span><br>
+                    <span style="color: #ce9178;">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</span>
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">O que é design responsivo?</div>
+                        <div class="flashcard-back">Ajustar o layout a múltiplos tamanhos de tela, garantindo usabilidade e estética em diferentes dispositivos.</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Por que é importante?</div>
+                        <div class="flashcard-back">Permite que o site funcione bem em desktops, tablets e smartphones sem precisar de versões separadas.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: MOBILE-FIRST ========== -->
+        <div class="content-section" id="mobile-first">
+            <div class="card">
+                <h2>📱 Abordagem Mobile-First</h2>
+                <p>O conceito <span class="highlight">Mobile-first</span> prioriza o design para dispositivos móveis antes de adaptá-lo para telas maiores. Essa abordagem é especialmente útil devido ao crescente uso de dispositivos móveis para acesso à internet.</p>
+                
+                <h3>Vantagens do Mobile-First:</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;">• <strong>Otimização para móveis:</strong> Performance e usabilidade garantidas nos dispositivos mais usados</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Progressive Enhancement:</strong> Adiciona recursos para telas maiores</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Melhor performance:</strong> Código mais limpo e eficiente</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>SEO melhorado:</strong> Google prioriza sites mobile-friendly</li>
+                    <li>• <strong>Experiência do usuário:</strong> Foco no essencial primeiro</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>💻 Estratégia de Implementação</h2>
+                <p>No Mobile-first, começamos estilizando para dispositivos móveis (telas pequenas) e depois usamos <strong>media queries</strong> para adicionar estilos para telas maiores.</p>
+                
+                <div class="code-block">
+                    <span class="code-comment">/* Estilos base para mobile */</span><br>
+                    <span class="code-selector">body</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">font-size</span>: <span class="code-value">14px</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">padding</span>: <span class="code-value">10px</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Adiciona estilos para tablets */</span><br>
+                    <span class="code-property">@media</span> <span class="code-selector">(min-width: 768px)</span> {<br>
+                    &nbsp;&nbsp;<span class="code-selector">body</span> {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">font-size</span>: <span class="code-value">16px</span>;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">padding</span>: <span class="code-value">20px</span>;<br>
+                    &nbsp;&nbsp;}<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Adiciona estilos para desktop */</span><br>
+                    <span class="code-property">@media</span> <span class="code-selector">(min-width: 1024px)</span> {<br>
+                    &nbsp;&nbsp;<span class="code-selector">body</span> {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">font-size</span>: <span class="code-value">18px</span>;<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">padding</span>: <span class="code-value">30px</span>;<br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Qual a vantagem do Mobile-first?</div>
+                        <div class="flashcard-back">Otimização para dispositivos móveis como prioridade, garantindo melhor performance nos dispositivos mais usados atualmente.</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Como funciona?</div>
+                        <div class="flashcard-back">Começa o design para móveis e depois adapta para telas maiores usando media queries com min-width.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: SELETORES CSS ========== -->
+        <div class="content-section" id="seletores">
+            <div class="card">
+                <h2>🎯 Seletores de Classe vs ID</h2>
+                <p>O CSS utiliza <span class="highlight">seletores</span> para aplicar estilos a elementos específicos em um documento HTML. Os dois seletores mais comuns são <strong>classes</strong> e <strong>IDs</strong>.</p>
+                
+                <h3>Diferenças Fundamentais:</h3>
+                <table style="width: 100%; margin-top: 1rem; border-collapse: collapse;">
+                    <tr style="background: var(--bg-secondary);">
+                        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid var(--accent-blue);">Característica</th>
+                        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid var(--accent-blue);">Classe (.)</th>
+                        <th style="padding: 1rem; text-align: left; border-bottom: 2px solid var(--accent-blue);">ID (#)</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.8rem; border-bottom: 1px solid var(--bg-secondary);"><strong>Reutilização</strong></td>
+                        <td style="padding: 0.8rem; border-bottom: 1px solid var(--bg-secondary);">✅ Pode ser usada em múltiplos elementos</td>
+                        <td style="padding: 0.8rem; border-bottom: 1px solid var(--bg-secondary);">❌ Deve ser única no documento</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.8rem; border-bottom: 1px solid var(--bg-secondary);"><strong>Especificidade</strong></td>
+                        <td style="padding: 0.8rem; border-bottom: 1px solid var(--bg-secondary);">Menor</td>
+                        <td style="padding: 0.8rem; border-bottom: 1px solid var(--bg-secondary);">Maior (tem precedência)</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.8rem;"><strong>Sintaxe CSS</strong></td>
+                        <td style="padding: 0.8rem;">.nome-classe { }</td>
+                        <td style="padding: 0.8rem;">#nome-id { }</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>📝 Exemplos Práticos</h2>
+                
+                <div class="code-block">
+                    <span class="code-comment">/* Seletor de Classe - pode ser reutilizado */</span><br>
+                    <span class="code-selector">.botao-primario</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">background</span>: <span class="code-value">blue</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">color</span>: <span class="code-value">white</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">padding</span>: <span class="code-value">10px 20px</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">&lt;!-- HTML: vários elementos podem usar a mesma classe --&gt;</span><br>
+                    <span style="color: #ce9178;">&lt;button class="botao-primario"&gt;Enviar&lt;/button&gt;</span><br>
+                    <span style="color: #ce9178;">&lt;button class="botao-primario"&gt;Salvar&lt;/button&gt;</span><br><br>
+                    
+                    <span class="code-comment">/* Seletor de ID - único no documento */</span><br>
+                    <span class="code-selector">#cabecalho-principal</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">background</span>: <span class="code-value">black</span>;<br>
+                    &nbsp;&nbsp;<span class="code-property">color</span>: <span class="code-value">white</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">&lt;!-- HTML: ID deve ser único --&gt;</span><br>
+                    <span style="color: #ce9178;">&lt;header id="cabecalho-principal"&gt;...&lt;/header&gt;</span>
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Diferença classe vs ID?</div>
+                        <div class="flashcard-back">Classes podem ser aplicadas a múltiplos elementos; IDs são únicos no documento HTML.</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Qual tem maior especificidade?</div>
+                        <div class="flashcard-back">ID tem maior especificidade e precedência sobre classes em caso de conflito.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: WIREFRAMES ========== -->
+        <div class="content-section" id="wireframes">
+            <div class="card">
+                <h2>✏️ Wireframes no Design Responsivo</h2>
+                <p><span class="highlight">Wireframes</span> são representações esquemáticas de uma interface, utilizadas para planejar o layout de páginas web antes da implementação. Eles são ferramentas visuais que mostram a estrutura básica de uma página.</p>
+                
+                <h3>Objetivos dos Wireframes:</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;">• <strong>Planejar layout:</strong> Organização dos elementos na página</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Definir hierarquia visual:</strong> Importância relativa dos elementos</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Testar usabilidade:</strong> Fluxo de navegação e interação</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>Economizar tempo:</strong> Identificar problemas antes da codificação</li>
+                    <li>• <strong>Comunicar ideias:</strong> Alinhar expectativas com stakeholders</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>📱 Wireframes para Diferentes Dispositivos</h2>
+                <p>No design responsivo, é comum criar wireframes para diferentes tamanhos de tela:</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                    <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <div style="background: #333; width: 100%; height: 250px; border-radius: 12px; margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: space-around;">
+                            <div style="width: 80%; height: 30px; background: var(--accent-blue); border-radius: 6px;"></div>
+                            <div style="width: 90%; height: 100px; background: var(--accent-purple); border-radius: 6px;"></div>
+                            <div style="width: 70%; height: 20px; background: var(--accent-green); border-radius: 6px;"></div>
+                        </div>
+                        <strong style="color: var(--accent-blue);">📱 Mobile</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">Telas menores, elementos empilhados</p>
+                    </div>
+                    
+                    <div style="background: var(--bg-secondary); padding: 1.5rem; border-radius: 8px; text-align: center;">
+                        <div style="background: #333; width: 100%; height: 250px; border-radius: 12px; margin-bottom: 1rem; display: flex; flex-direction: column; align-items: center; justify-content: space-around;">
+                            <div style="width: 80%; height: 30px; background: var(--accent-blue); border-radius: 6px;"></div>
+                            <div style="display: flex; width: 90%; gap: 10px;">
+                                <div style="width: 60%; height: 80px; background: var(--accent-purple); border-radius: 6px;"></div>
+                                <div style="width: 35%; height: 80px; background: var(--accent-orange); border-radius: 6px;"></div>
+                            </div>
+                            <div style="width: 70%; height: 20px; background: var(--accent-green); border-radius: 6px;"></div>
+                        </div>
+                        <strong style="color: var(--accent-purple);">💻 Desktop</strong>
+                        <p style="font-size: 0.9rem; margin-top: 0.5rem; color: var(--text-secondary);">Telas maiores, elementos lado a lado</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Qual o objetivo dos wireframes?</div>
+                        <div class="flashcard-back">Planejar o layout e hierarquia visual das páginas, organizando elementos de forma funcional antes do desenvolvimento.</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Por que são úteis?</div>
+                        <div class="flashcard-back">Permitem testar a organização visual e identificar problemas antes de começar a codificação.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: MEDIA QUERIES ========== -->
+        <div class="content-section" id="media-queries">
+            <div class="card">
+                <h2>🔍 Media Queries</h2>
+                <p><span class="highlight">Media Queries</span> são uma característica do CSS que permite aplicar estilos diferentes com base em características do dispositivo, como largura e altura da tela, orientação (retrato/paisagem) e resolução.</p>
+                
+                <h3>Sintaxe Básica:</h3>
+                <div class="code-block">
+                    <span class="code-property">@media</span> <span class="code-selector">(condição)</span> {<br>
+                    &nbsp;&nbsp;<span class="code-comment">/* Estilos aplicados se a condição for verdadeira */</span><br>
+                    }
+                </div>
+                
+                <h3>Condições Comuns:</h3>
+                <ul style="margin-left: 2rem; margin-top: 1rem; color: var(--text-secondary);">
+                    <li style="margin-bottom: 0.5rem;">• <strong>(max-width: 768px)</strong> - Telas menores ou iguais a 768px</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>(min-width: 1024px)</strong> - Telas maiores ou iguais a 1024px</li>
+                    <li style="margin-bottom: 0.5rem;">• <strong>(orientation: landscape)</strong> - Modo paisagem</li>
+                    <li>• <strong>(resolution: 2dppx)</strong> - Telas de alta densidade (Retina)</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>💻 Exemplos Práticos</h2>
+                
+                <div class="code-block">
+                    <span class="code-comment">/* Estilos para mobile (tela pequena) */</span><br>
+                    <span class="code-selector">.menu</span> {<br>
+                    &nbsp;&nbsp;<span class="code-property">flex-direction</span>: <span class="code-value">column</span>;<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Para tablets e desktops */</span><br>
+                    <span class="code-property">@media</span> <span class="code-selector">(min-width: 768px)</span> {<br>
+                    &nbsp;&nbsp;<span class="code-selector">.menu</span> {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">flex-direction</span>: <span class="code-value">row</span>;<br>
+                    &nbsp;&nbsp;}<br>
+                    }<br><br>
+                    
+                    <span class="code-comment">/* Para telas muito grandes */</span><br>
+                    <span class="code-property">@media</span> <span class="code-selector">(min-width: 1400px)</span> {<br>
+                    &nbsp;&nbsp;<span class="code-selector">.container</span> {<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">max-width</span>: <span class="code-value">1600px</span>;<br>
+                    &nbsp;&nbsp;}<br>
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎯 Pontos de Quebra Comuns</h2>
+                <p>Os "breakpoints" são tamanhos de tela específicos onde o layout muda:</p>
+                
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <h3>📱 Mobile Pequeno</h3>
+                        <p><strong>&lt; 480px</strong><br>Smartphones em retrato</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>📱 Mobile Grande</h3>
+                        <p><strong>481px - 768px</strong><br>Smartphones grandes/Tablets pequenos</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>💻 Tablet/Desktop</h3>
+                        <p><strong>769px - 1024px</strong><br>Tablets em paisagem</p>
+                    </div>
+                    <div class="summary-item">
+                        <h3>🖥️ Desktop</h3>
+                        <p><strong>&gt; 1024px</strong><br>Monitores de computador</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flashcard-container">
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">Como media queries ajudam?</div>
+                        <div class="flashcard-back">Aplicando estilos específicos com base nas características do dispositivo, como resolução e orientação.</div>
+                    </div>
+                </div>
+                <div class="flashcard" onclick="toggleFlashcard(this)">
+                    <div class="flashcard-inner">
+                        <div class="flashcard-front">O que é breakpoint?</div>
+                        <div class="flashcard-back">Ponto específico de largura de tela onde o layout muda para se adaptar ao dispositivo.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SEÇÃO: QUIZ ========== -->
+        <div class="content-section" id="quiz">
+            <div class="card">
+                <h2>📝 Quiz - Atividade Tutor</h2>
+                <p>Teste seus conhecimentos respondendo às questões da Atividade Tutor. Leia cada pergunta com atenção e selecione a alternativa correta.</p>
+                <p style="margin-top: 1rem; background: rgba(255, 158, 109, 0.2); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--accent-orange);">
+                    <strong>💡 Instruções:</strong> Selecione uma alternativa por questão e clique em "Verificar Respostas" ao final.
+                </p>
+            </div>
+
+            <div class="quiz-container">
+                <form id="quizForm">
+                    <!-- Questão 1 -->
+                    <div class="question">
+                        <div class="question-title">1. Qual é o principal objetivo de uma folha de estilo CSS vinculada a um documento HTML?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="a">
+                                <span class="option-label">a) Estilizar imagens de alta resolução.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="b">
+                                <span class="option-label">b) Controlar a aparência e o layout do documento.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="c">
+                                <span class="option-label">c) Gerar arquivos de design automaticamente.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="d">
+                                <span class="option-label">d) Criar estruturas fixas de página.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="e">
+                                <span class="option-label">e) Configurar conexões entre servidores.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 2 -->
+                    <div class="question">
+                        <div class="question-title">2. Qual é uma característica fundamental do módulo CSS3 em relação às versões anteriores?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="a">
+                                <span class="option-label">a) Incompatibilidade com navegadores modernos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="b">
+                                <span class="option-label">b) Introdução de pseudo-classes dinâmicas.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="c">
+                                <span class="option-label">c) Integração direta com servidores de hospedagem.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="d">
+                                <span class="option-label">d) Suporte a propriedades de animação e transição.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="e">
+                                <span class="option-label">e) Substituição de todos os módulos anteriores.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 3 -->
+                    <div class="question">
+                        <div class="question-title">3. Qual das alternativas descreve corretamente o conceito de pseudo-classes no CSS?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="a">
+                                <span class="option-label">a) Classes que se aplicam a todos os elementos HTML.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="b">
+                                <span class="option-label">b) Regras que dependem de atributos específicos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="c">
+                                <span class="option-label">c) Estados dinâmicos ou contextos especiais de elementos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="d">
+                                <span class="option-label">d) Estilos aplicados diretamente ao ID do elemento.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="e">
+                                <span class="option-label">e) Declarações inválidas ignoradas pelos navegadores.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 4 -->
+                    <div class="question">
+                        <div class="question-title">4. Qual é a principal característica do web design responsivo?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="a">
+                                <span class="option-label">a) Alterar dinamicamente o conteúdo textual.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="b">
+                                <span class="option-label">b) Reduzir imagens de alta resolução automaticamente.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="c">
+                                <span class="option-label">c) Ajustar o layout a múltiplos tamanhos de tela.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="d">
+                                <span class="option-label">d) Substituir CSS por scripts em JavaScript.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="e">
+                                <span class="option-label">e) Criar interfaces baseadas em gráficos vetoriais.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 5 -->
+                    <div class="question">
+                        <div class="question-title">5. Qual é a principal vantagem de utilizar o Mobile-first no design responsivo?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="a">
+                                <span class="option-label">a) Foco inicial em telas maiores e adaptabilidade.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="b">
+                                <span class="option-label">b) Redução da complexidade de código CSS.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="c">
+                                <span class="option-label">c) Otimização para dispositivos móveis como prioridade.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="d">
+                                <span class="option-label">d) Compatibilidade automática com frameworks CSS.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="e">
+                                <span class="option-label">e) Eliminação da necessidade de media queries.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 6 -->
+                    <div class="question">
+                        <div class="question-title">6. Qual é a diferença fundamental entre um seletor de classe e um seletor de ID?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q6" value="a">
+                                <span class="option-label">a) Classes são exclusivas; IDs são reutilizáveis.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="b">
+                                <span class="option-label">b) Classes podem ser aplicadas a múltiplos elementos; IDs são únicos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="c">
+                                <span class="option-label">c) IDs têm maior prioridade que classes em regras CSS.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="d">
+                                <span class="option-label">d) Classes não suportam herança de estilos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q6" value="e">
+                                <span class="option-label">e) IDs são usados exclusivamente para pseudo-classes.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 7 -->
+                    <div class="question">
+                        <div class="question-title">7. Qual das alternativas melhor descreve o objetivo dos wireframes no design responsivo?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q7" value="a">
+                                <span class="option-label">a) Substituir a codificação CSS por protótipos visuais.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="b">
+                                <span class="option-label">b) Testar a funcionalidade de elementos interativos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="c">
+                                <span class="option-label">c) Planejar o layout e hierarquia visual das páginas.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="d">
+                                <span class="option-label">d) Gerar automaticamente layouts responsivos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q7" value="e">
+                                <span class="option-label">e) Determinar as cores e fontes utilizadas no site.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 8 -->
+                    <div class="question">
+                        <div class="question-title">8. Como as media queries contribuem para o design responsivo?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q8" value="a">
+                                <span class="option-label">a) Alterando o código HTML dinamicamente.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="b">
+                                <span class="option-label">b) Aplicando estilos específicos com base nas características do dispositivo.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="c">
+                                <span class="option-label">c) Reduzindo a necessidade de seletores CSS avançados.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="d">
+                                <span class="option-label">d) Garantindo compatibilidade com navegadores antigos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q8" value="e">
+                                <span class="option-label">e) Substituindo frameworks CSS em projetos complexos.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 9 -->
+                    <div class="question">
+                        <div class="question-title">9. Qual das alternativas exemplifica o agrupamento de seletores no CSS?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q9" value="a">
+                                <span class="option-label">a) Aplicar estilos por IDs em cada elemento.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="b">
+                                <span class="option-label">b) Combinar vários seletores em uma única regra.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="c">
+                                <span class="option-label">c) Especificar um seletor global para todos os elementos.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="d">
+                                <span class="option-label">d) Dividir estilos em várias folhas CSS.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q9" value="e">
+                                <span class="option-label">e) Aplicar estilos inline diretamente no HTML.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Questão 10 -->
+                    <div class="question">
+                        <div class="question-title">10. Qual é a principal diferença entre design responsivo e adaptável?</div>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q10" value="a">
+                                <span class="option-label">a) O adaptável usa media queries, enquanto o responsivo não.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="b">
+                                <span class="option-label">b) O responsivo ajusta-se dinamicamente; o adaptável utiliza layouts fixos por dispositivo.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="c">
+                                <span class="option-label">c) O responsivo prioriza navegadores desktop; o adaptável prioriza móveis.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="d">
+                                <span class="option-label">d) O adaptável elimina a necessidade de frameworks.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q10" value="e">
+                                <span class="option-label">e) O responsivo é limitado a dispositivos móveis.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="button" class="submit-btn" onclick="checkAnswers()">✅ Verificar Respostas</button>
+                </form>
+
+                <div class="result-container" id="resultContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer>
+        <p>Desenvolvido para a disciplina de <strong>Desenvolvimento Responsivo</strong></p>
+        <p style="margin-top: 0.5rem; color: var(--text-secondary);">Material educacional para estudo autônomo - Atividade Tutor</p>
+    </footer>
+
+    <!-- ========== BOTÃO VOLTAR AO TOPO ========== -->
+    <button class="back-to-top" id="backToTop" title="Voltar ao topo">↑</button>
+
+    <!-- ========== JAVASCRIPT ========== -->
+    <script>
+        // ========== NAVEGAÇÃO ENTRE ABAS ==========
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove classe active de todos os botões
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Remove classe active de todas as seções
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Adiciona classe active ao botão clicado
+                button.classList.add('active');
+                
+                // Mostra a seção correspondente
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+                
+                // Rola para o topo suavemente
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+                
+                // Atualiza progresso
+                updateProgress();
+            });
+        });
+
+        // ========== FLASHCARDS - CORRIGIDO ==========
+        function toggleFlashcard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // ========== QUIZ - VERIFICAR RESPOSTAS ==========
+        function checkAnswers() {
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'd',
+                q3: 'c',
+                q4: 'c',
+                q5: 'c',
+                q6: 'b',
+                q7: 'c',
+                q8: 'b',
+                q9: 'b',
+                q10: 'b'
+            };
+            
+            let score = 0;
+            let totalQuestions = 10;
+            
+            // Verifica cada resposta
+            for (let i = 1; i <= totalQuestions; i++) {
+                const questionName = `q${i}`;
+                const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+                
+                if (selectedOption) {
+                    const userAnswer = selectedOption.value;
+                    const correctAnswer = correctAnswers[questionName];
+                    
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                    }
+                }
+            }
+            
+            // Calcula porcentagem
+            const percentage = (score / totalQuestions) * 100;
+            
+            // Mostra resultado
+            const resultContainer = document.getElementById('resultContainer');
+            resultContainer.style.display = 'block';
+            
+            if (percentage === 100) {
+                resultContainer.className = 'result-container result-success';
+                resultContainer.innerHTML = `
+                    <h3 style="color: var(--accent-green); margin-bottom: 1rem;">🎉 Parabéns! Você acertou todas!</h3>
+                    <p style="margin-top: 1rem; font-size: 1.3rem; font-weight: bold;">
+                        <strong>Resultado: ${score}/${totalQuestions} (${percentage}%)</strong>
+                    </p>
+                    <p style="margin-top: 1rem; font-size: 1.1rem;">
+                        Excelente! Você dominou todos os conceitos de CSS e Design Responsivo.
+                    </p>
+                    <p style="margin-top: 1rem; background: rgba(74, 222, 128, 0.1); padding: 1rem; border-radius: 8px;">
+                        <strong>✨ Dica:</strong> Continue praticando para manter o conhecimento afiado!
+                    </p>
+                `;
+            } else if (percentage >= 70) {
+                resultContainer.className = 'result-container result-success';
+                resultContainer.innerHTML = `
+                    <h3 style="color: var(--accent-green); margin-bottom: 1rem;">✅ Ótimo desempenho!</h3>
+                    <p style="margin-top: 1rem; font-size: 1.3rem; font-weight: bold;">
+                        <strong>Resultado: ${score}/${totalQuestions} (${percentage.toFixed(1)}%)</strong>
+                    </p>
+                    <p style="margin-top: 1rem; font-size: 1.1rem;">
+                        Você está no caminho certo! Revise as questões erradas para melhorar ainda mais.
+                    </p>
+                    <p style="margin-top: 1rem; background: rgba(74, 222, 128, 0.1); padding: 1rem; border-radius: 8px;">
+                        <strong>📚 Recomendação:</strong> Volte às seções com dificuldade e estude novamente.
+                    </p>
+                `;
+            } else {
+                resultContainer.className = 'result-container result-error';
+                resultContainer.innerHTML = `
+                    <h3 style="color: var(--accent-red); margin-bottom: 1rem;">📚 Continue estudando!</h3>
+                    <p style="margin-top: 1rem; font-size: 1.3rem; font-weight: bold;">
+                        <strong>Resultado: ${score}/${totalQuestions} (${percentage.toFixed(1)}%)</strong>
+                    </p>
+                    <p style="margin-top: 1rem; font-size: 1.1rem;">
+                        Volte às seções anteriores para revisar os conceitos e tente novamente.
+                    </p>
+                    <p style="margin-top: 1rem; background: rgba(255, 107, 107, 0.1); padding: 1rem; border-radius: 8px;">
+                        <strong>💡 Dica:</strong> Utilize os flashcards para fixar melhor os conceitos antes de refazer o quiz.
+                    </p>
+                `;
+            }
+            
+            // Rola para o resultado
+            resultContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            
+            // Atualiza progresso
+            updateProgress();
+        }
+
+        // ========== PROGRESSO DE ESTUDO ==========
+        function updateProgress() {
+            const activeTab = document.querySelector('.tab-btn.active').getAttribute('data-tab');
+            const tabs = ['intro', 'css-basico', 'css3', 'pseudo-classes', 'responsivo', 'mobile-first', 'seletores', 'wireframes', 'media-queries', 'quiz'];
+            const currentIndex = tabs.indexOf(activeTab);
+            const progress = ((currentIndex + 1) / tabs.length) * 100;
+            
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `${Math.round(progress)}%`;
+        }
+
+        // ========== BOTÃO VOLTAR AO TOPO ==========
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // ========== DESTAQUE NAS RESPOSTAS CORRETAS/ERRADAS ==========
+        function highlightAnswers() {
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'd',
+                q3: 'c',
+                q4: 'c',
+                q5: 'c',
+                q6: 'b',
+                q7: 'c',
+                q8: 'b',
+                q9: 'b',
+                q10: 'b'
+            };
+            
+            for (let i = 1; i <= 10; i++) {
+                const questionName = `q${i}`;
+                const options = document.querySelectorAll(`input[name="${questionName}"]`);
+                
+                options.forEach(option => {
+                    const label = option.closest('.option');
+                    if (option.value === correctAnswers[questionName]) {
+                        label.style.borderColor = 'var(--accent-green)';
+                        label.style.background = 'rgba(74, 222, 128, 0.1)';
+                    }
+                });
+            }
+        }
+
+        // ========== INICIALIZAÇÃO ==========
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgress();
+            
+            // Adiciona efeito hover aos cards
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('mouseenter', () => {
+                    card.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Efeito nos botões de opção
+            document.querySelectorAll('.option').forEach(option => {
+                const radio = option.querySelector('input[type="radio"]');
+                
+                option.addEventListener('click', () => {
+                    // Remove seleção de outras opções da mesma pergunta
+                    const name = radio.name;
+                    document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+                        r.closest('.option').style.borderColor = 'transparent';
+                        r.closest('.option').style.background = '';
+                    });
+                    
+                    // Adiciona destaque à opção selecionada
+                    option.style.borderColor = 'var(--accent-blue)';
+                    option.style.background = 'rgba(77, 150, 255, 0.15)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
